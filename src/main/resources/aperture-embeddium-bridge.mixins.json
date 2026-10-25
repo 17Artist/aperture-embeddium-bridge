@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "priv.seventeen.artist.aperture.bridge.mixin",
+  "plugin": "priv.seventeen.artist.aperture.bridge.BridgeMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "geometry.GeometryWorldAccess",
+    "geometry.GeometrySectionsAccess",
+    "geometry.GeometryDeviceAccess",
+    "geometry.GeometryUploadMixin",
+    "geometry.GeometryReadyMixin",
+    "material.BlockMaterialMixin",
+    "material.FluidMaterialMixin",
+    "material.FluidColorMixin",
+    "material.VertexMaterialMixin",
+    "shader.TerrainSourceMixin",
+    "shader.TerrainProgramMixin",
+    "shader.TerrainCompileMixin",
+    "shader.ShaderAllocationMixin",
+    "shader.ProgramAllocationMixin",
+    "shader.ProgramDeleteMixin",
+    "shader.TerrainDrawScopeMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,13 @@
+{
+  "render/RenderDataService.java": "0d6652330d0a056071355aa928f0e81d315fd1885eb456d88b216373843bddac",
+  "render/RenderFrame.java": "fa773806a485dac50c72b769a2e27fa84fed3b9c905d3d931809839de94ba31f",
+  "render/RenderRequest.java": "1f6a7d5d3f156bd6e9c6334770352d9c9e2de200004e54367223643ccd5811b1",
+  "render/RenderServices.java": "25a2e12d1584ed5f194e0682d25da00baa427acdc344111578c290ca09fe8369",
+  "render/SurfaceFrame.java": "64fde59d8aefbd2652807059be39207951355d850fbc2455cfc300549c55d2ed",
+  "render/terrain/TerrainGeometryApi.java": "715df10f0b57afcafbf2d4c967aa96444e884da63706e5a56b5190a9160e9968",
+  "render/terrain/TerrainMaterialApi.java": "f44e8eceea942a8871be484f571e5386894ab7ba90e39e60eb7d34b9e4d0e5e5",
+  "render/terrain/TerrainShaderApi.java": "ba4de36959b0788d34f8ad10e8d5a88a8619c88fafee48aa7a0ec1b81115a595",
+  "settings/VideoSettingsProviders.java": "2d3cfbcec095e8b26f751c97aac02c0b15029fd4825eaf6c26c196f3cda221c4",
+  "settings/VisualSettingsHost.java": "ba1f281d18f2535406783a187cd15369dd57a32e6dc8568d8ecf6ea98785dbae",
+  "settings/VisualSettingsService.java": "8c61687bd600914b74b96422bde9e7d3e52848153683c9199318d76410b8874b"
+}

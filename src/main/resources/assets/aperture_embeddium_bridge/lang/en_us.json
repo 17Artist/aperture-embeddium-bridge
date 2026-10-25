@@ -1,0 +1,10 @@
+{
+  "aperture.bridge.license": "Embeddium %s. Authors: embeddedt, NanoLive and CaffeineMC. The separate Aperture Embeddium Bridge is provided under LGPL-3.0-only; its distribution includes complete source and build instructions.",
+  "aperture.bridge.applied": "Visual and performance settings saved",
+  "aperture.bridge.applied_restart": "Settings saved; some performance options require a game restart",
+  "aperture.bridge.apply_failed": "Performance settings were not fully saved. Some changes may already be active; check the log and restart the game.",
+  "aperture.bridge.impact": "Performance impact: %s",
+  "aperture.bridge.restart": "This option requires a game restart.",
+  "aperture.bridge.threads_auto": "Default",
+  "aperture.bridge.threads": "%s threads"
+}

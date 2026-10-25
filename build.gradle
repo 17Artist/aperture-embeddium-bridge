@@ -1,0 +1,66 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+group = 'priv.seventeen.artist.aperture'
+version = '3.4.1'
+base { archivesName = 'aperture-embeddium-bridge' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft { mappings channel: 'official', version: '1.20.1' }
+
+// MIT interface sources are supplied with the bridge so it can be rebuilt
+// without access to Aperture's proprietary repository. They are compile-only.
+sourceSets {
+    api {
+        java.srcDir 'api/src/main/java'
+        compileClasspath += configurations.compileClasspath
+    }
+    main { compileClasspath += sourceSets.api.output }
+}
+
+repositories {
+    maven { url = uri('development-repository') }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    mavenCentral()
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    // Official 0.3.31 release; upstream's older Maven hosts only beta builds.
+    compileOnly fg.deobf('maven.modrinth:embeddium:UTbfe5d1')
+    // Embeddium already provides this exact runtime; do not shade a second copy.
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.3.5'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-proc:none']
+}
+tasks.named('jar', Jar) {
+    from('COPYING')
+    from('COPYING.LESSER')
+    from('NOTICE.md')
+    manifest { attributes 'MixinConfigs': 'aperture-embeddium-bridge.mixins.json' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    finalizedBy 'reobfJar'
+}
+tasks.register('verifyPublicBoundary') {
+    dependsOn 'classes'
+    doLast {
+        fileTree(layout.buildDirectory.dir('classes/java/main')).matching { include '**/*.class' }.each { file ->
+            String constants = new String(file.bytes, java.nio.charset.StandardCharsets.ISO_8859_1)
+            def references = java.util.regex.Pattern.compile('priv/seventeen/artist/aperture/[A-Za-z0-9_/$]+').matcher(constants)
+            while (references.find()) {
+                String name = references.group()
+                if (!name.startsWith('priv/seventeen/artist/aperture/api/render/')
+                        && !name.startsWith('priv/seventeen/artist/aperture/api/settings/')
+                        && !name.startsWith('priv/seventeen/artist/aperture/bridge/')) {
+                    throw new GradleException("Private AP dependency in ${file.name}: ${name}")
+                }
+            }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifyPublicBoundary' }
