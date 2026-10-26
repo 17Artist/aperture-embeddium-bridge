@@ -2,6 +2,8 @@
 
 Embeddium integration for Aperture on Minecraft 1.20.1 and Forge 47.3.0+.
 
+[Source code](https://github.com/17Artist/aperture-embeddium-bridge) · [Issue tracker](https://github.com/17Artist/aperture-embeddium-bridge/issues)
+
 The bridge connects terrain materials, foliage motion, secondary depth views and video options.
 Embeddium continues to own terrain compilation and ordinary draw submission.
 
@@ -33,6 +35,14 @@ Gene Fork's public terrain API is bound once at initialization. On API v1 builds
 five legacy geometry access/lifetime Mixins are disabled. Official 0.3.31 retains
 the original compatibility path. Terrain materials and shader integration remain
 in this bridge; no fork implementation classes are bundled in it.
+
+## Source distribution
+
+The public source repository is [https://github.com/17Artist/aperture-embeddium-bridge](https://github.com/17Artist/aperture-embeddium-bridge).
+Distribute each release JAR with its matching source archive, or provide
+an equally accessible download of that exact source revision. The source
+archive includes the build scripts, Gradle wrapper and compile-only API.
+The current default branch may differ from an installed release.
 
 ## License
 

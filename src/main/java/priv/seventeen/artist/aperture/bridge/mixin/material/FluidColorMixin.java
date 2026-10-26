@@ -13,6 +13,7 @@ import me.jellysquid.mods.sodium.client.render.chunk.terrain.material.Material;
 import me.jellysquid.mods.sodium.client.world.WorldSlice;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.material.FluidState;
 import org.embeddedt.embeddium.render.chunk.ChunkColorWriter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,8 +42,9 @@ public abstract class FluidColorMixin {
     private void aperture$shade(ModelQuadView quad,WorldSlice world,BlockPos pos,LightPipeline light,
         Direction direction,float brightness,ColorProvider<FluidState> provider,FluidState state,CallbackInfo ci){
         var scope=MaterialScope.current();
+        // Use the vanilla contract without resolving optional Fabric interfaces on WorldSlice.
         if(scope!=null)scope.shade=Math.max(.01f,
-            world.getShade(direction,false)*brightness);
+            ((BlockAndTintGetter)world).getShade(direction,false)*brightness);
     }
     @Redirect(method="updateQuad",at=@At(value="INVOKE",target="Lorg/embeddedt/embeddium/render/chunk/ChunkColorWriter;writeColor(IF)I"))
     private int aperture$color(ChunkColorWriter writer,int color,float brightness){

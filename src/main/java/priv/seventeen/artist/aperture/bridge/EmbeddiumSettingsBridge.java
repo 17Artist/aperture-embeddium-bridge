@@ -30,6 +30,7 @@ import priv.seventeen.artist.aperture.api.settings.VideoSettingsProviders;
  */
 @SuppressWarnings("removal")
 public final class EmbeddiumSettingsBridge implements VideoSettingsProviders.Provider {
+    private static final String SOURCE_REPOSITORY="https://github.com/17Artist/aperture-embeddium-bridge";
     private final Set<Screen> originalScreens=Collections.newSetFromMap(new WeakHashMap<>());
     private final String version=ModList.get().getModContainerById("embeddium")
             .map(c->c.getModInfo().getVersion().toString()).orElse("unknown");
@@ -59,10 +60,12 @@ public final class EmbeddiumSettingsBridge implements VideoSettingsProviders.Pro
         return new VideoSettingsProviders.License(Component.literal(title),
                 Component.literal("Aperture Embeddium Bridge — Copyright (C) 2026 17Artist\n")
                         .append(Component.translatable("aperture.bridge.license",version))
+                        .append("\n").append(Component.translatable("aperture.bridge.source",SOURCE_REPOSITORY))
                         .append("\nhttps://github.com/FiniteReality/embeddium\nhttps://github.com/CaffeineMC/sodium"),
                 "Aperture Embeddium Bridge — Copyright (C) 2026 17Artist\n"
                         +"Embeddium: embeddedt. Sodium: JellySquid and the CaffeineMC team.\n"
-                        +"Forge port: Asek3. Upstream credits and component notices are retained in the separate Embeddium binary and source.\n\n"+body);
+                        +"Forge port: Asek3. Upstream credits and component notices are retained in the separate Embeddium binary and source.\n"
+                        +"Aperture Embeddium Bridge source and build instructions: "+SOURCE_REPOSITORY+"\n\n"+body);
     }
     /** Read translations off-thread, without constructing options, screens or GL objects. */
     @Override public String prepareText(ResourceManager resources,String language){

@@ -5,6 +5,12 @@ Copyright © 2026 17Artist.
 Aperture Embeddium Bridge is distributed under LGPL-3.0-only. The complete
 GPLv3 and LGPLv3 texts are in `COPYING` and `COPYING.LESSER`.
 
+Bridge source and build instructions: https://github.com/17Artist/aperture-embeddium-bridge
+Bridge issue tracker: https://github.com/17Artist/aperture-embeddium-bridge/issues
+When redistributing this bridge, supply its matching complete source
+archive or an equally accessible download of the corresponding revision,
+including the build scripts, Gradle wrapper and supplied MIT API sources.
+
 This module uses and adapts the interfaces of Embeddium 0.3.31 for Minecraft
 1.20.1. Embeddium is based on Sodium and contains additional components with
 their own notices. Their original notices accompany the corresponding source

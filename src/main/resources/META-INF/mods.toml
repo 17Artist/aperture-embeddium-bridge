@@ -1,11 +1,13 @@
 modLoader="javafml"
 loaderVersion="[47,)"
 license="LGPL-3.0-only"
+issueTrackerURL="https://github.com/17Artist/aperture-embeddium-bridge/issues"
 
 [[mods]]
 modId="aperture_embeddium_bridge"
-version="3.4.1"
+version="3.4.2"
 displayName="Aperture Embeddium Bridge"
+displayURL="https://github.com/17Artist/aperture-embeddium-bridge"
 authors="17Artist"
 displayTest="IGNORE_SERVER_VERSION"
 description='''
